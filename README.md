@@ -79,3 +79,30 @@ mymcpserver/
 ## License
 
 MIT
+
+## Career Agent
+
+Resume-driven job discovery, eligibility checks, tailored resume + cover letter, approval queue and tracked submission, exposed as MCP tools. It never invents facts and never submits without passing the gates.
+
+### First-run checklist
+1. `profile_status` – shows what blocks real submissions.
+2. `import_resume` with your PDF path – stores it and suggests email/phone/links; confirm with `update_profile`.
+3. `update_profile` for: `candidate.contact.email`, `candidate.contact.phone`, `candidate.experience.0.start / end (or current=true) / responsibilities`, `work_authorization.authorized_countries` (e.g. `["India"]`), `preferences.availability_days`.
+4. `list_unverified` – for each project claim with unknown owner call `confirm_evidence` (self / team); link skills you can actually demonstrate with `link_evidence`.
+5. Put company boards in `data/companies.json` (Greenhouse/Lever slugs), then `search_jobs`.
+6. `prepare_application` → read the letter → `approve_application` → `apply` (dry run by default).
+
+### Rules enforced in code
+- Reject: senior titles, 2+ yrs required, wrong location, unpaid / below stipend minimum, full-time without your 2028 batch.
+- Human review: remote with unclear region, US-only or sponsorship wording, unknown stipend.
+- Skills count only if linked to evidence of work **you** did (`owner=self`). Team work can be mentioned, never claimed as a skill.
+- Every letter is fact-checked: unbacked technologies, unsupported numbers, "N years experience" are flagged; LLM text that fails is discarded.
+- One application per company+title+location. Daily cap. Full audit log in SQLite.
+- LinkedIn/Naukri/Indeed/Glassdoor/Internshala are discovery-only: apply by hand (`policy.manual_only_domains`).
+- Real emails need `dry_run=False` **and** `CAREER_AGENT_LIVE=1` plus `SMTP_HOST/SMTP_USER/SMTP_PASS`.
+
+### Modes
+`preferences.automation`: `approval` (default, you approve each) or `auto` (safe email-method jobs with score ≥ `policy.auto_min_score`, no warnings and no profile gaps are auto-approved). Start with `approval`.
+
+### Optional
+`GROQ_API_KEY` (+ `GROQ_MODEL`) enables LLM-written letters; otherwise a template is used.

@@ -1,0 +1,53 @@
+{
+  "greenhouse": [
+    "airbnb",
+    "canonical",
+    "cloudflare",
+    "datadog",
+    "druva",
+    "elastic",
+    "gitlab",
+    "groww",
+    "inmobi",
+    "mongodb",
+    "observeai",
+    "okta",
+    "porter",
+    "remote",
+    "tailscale",
+    "togetherai",
+    "vercel"
+  ],
+  "lever": [
+    "cred",
+    "fly",
+    "meesho",
+    "neon",
+    "porter",
+    "zeta"
+  ],
+  "ashby": [
+    "clerk",
+    "cohere",
+    "docker",
+    "fireworks",
+    "inngest",
+    "langchain",
+    "linear",
+    "navi",
+    "neon",
+    "pinecone",
+    "plane",
+    "posthog",
+    "railway",
+    "render",
+    "sarvam",
+    "sentry",
+    "supabase",
+    "temporal",
+    "triggerdev",
+    "twenty",
+    "zapier",
+    "zilliz"
+  ]
+}

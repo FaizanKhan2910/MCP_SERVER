@@ -21,3 +21,10 @@ wheels/
 
 # OS metadata
 .DS_Store
+
+# Career Agent local data
+data/agent.db
+data/out/
+data/resumes/
+data/profile_history/
+data/candidate_profile.json
